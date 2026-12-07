@@ -20,21 +20,19 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.0'
+          flutter-version: '3.32.0'
           channel: 'stable'
 
-      # 1) إنشاء مشروع مؤقت باسم صالح (quran_app) لضمان توليد مجلد android
+      # إنشاء مشروع مؤقت باسم صالح لضمان توليد مجلد android بشكل سليم
       - name: Create temporary Flutter project
         run: |
           flutter create --project-name=quran_app --org=com.example --platforms=android _temp_project
 
-      # 2) نسخ مجلد android الناتج إلى جذر المشروع الأصلي
       - name: Copy generated android folder
         run: |
           rm -rf android
           cp -r _temp_project/android ./android
 
-      # 3) حذف المجلد المؤقت
       - name: Clean temporary project
         run: rm -rf _temp_project
 
