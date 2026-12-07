@@ -1,0 +1,12 @@
+[
+  {"id":"ar.alafasy","name":"مشاري العفاسي","server":"https://server8.mp3quran.net/afs/"},
+  {"id":"ar.abdulbasitmurattal","name":"عبد الباسط عبد الصمد (مرتل)","server":"https://server7.mp3quran.net/basit/"},
+  {"id":"ar.abdurrahmaansudais","name":"عبد الرحمن السديس","server":"https://server11.mp3quran.net/sds/"},
+  {"id":"ar.shaatree","name":"أبو بكر الشاطري","server":"https://server11.mp3quran.net/shatri/"},
+  {"id":"ar.ahmedajamy","name":"أحمد بن علي العجمي","server":"https://server10.mp3quran.net/ajm/"},
+  {"id":"ar.hanirifai","name":"هاني الرفاعي","server":"https://server8.mp3quran.net/hani/"},
+  {"id":"ar.minshawi","name":"محمد صديق المنشاوي","server":"https://server10.mp3quran.net/minsh/"},
+  {"id":"ar.husary","name":"محمود خليل الحصري","server":"https://server13.mp3quran.net/husr/"},
+  {"id":"ar.muhammadayyoub","name":"محمد أيوب","server":"https://server16.mp3quran.net/ayyub/"},
+  {"id":"ar.yasseraldossari","name":"ياسر الدوسري","server":"https://server11.mp3quran.net/yasser/"}
+]
