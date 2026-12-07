@@ -1,63 +1,37 @@
-name: Build APK
+name: quran_app
+description: تطبيق القرآن الكريم والأذكار والرقية الشرعية
+publish_to: 'none'
+version: 1.0.0+1
 
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
+environment:
+  sdk: '>=3.8.0 <4.0.0'   # Flutter 3.32.0 يوفّر Dart 3.8
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  quran_with_tafsir: ^1.0.1
+  quran_audio: ^1.0.0
+  provider: ^6.1.1
+  shared_preferences: ^2.2.2
+  url_launcher: ^6.2.4
+  http: ^1.1.0
+  path_provider: ^2.1.2
+  intl: ^0.18.1
+  google_fonts: ^6.1.0
+  flutter_animate: ^4.3.0
+  share_plus: ^7.2.1
+  cupertino_icons: ^1.0.6
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'zulu'
-          java-version: '17'
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
 
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.24.0'
-          channel: 'stable'
-
-      # 1) إنشاء مشروع مؤقت باسم صالح (quran_app) لضمان توليد مجلد android
-      - name: Create temporary Flutter project
-        run: |
-          flutter create --project-name=quran_app --org=com.example --platforms=android _temp_project
-
-      # 2) نسخ مجلد android الناتج إلى جذر المشروع الأصلي
-      - name: Copy generated android folder
-        run: |
-          rm -rf android
-          cp -r _temp_project/android ./android
-
-      # 3) حذف المجلد المؤقت
-      - name: Clean temporary project
-        run: rm -rf _temp_project
-
-      - name: Remove test folder
-        run: rm -rf test
-
-      - name: Copy custom MainActivity
-        run: |
-          mkdir -p android/app/src/main/kotlin/com/example/quran_app
-          cp lib/platform/main_activity.kt android/app/src/main/kotlin/com/example/quran_app/MainActivity.kt
-
-      - name: Add permissions
-        run: |
-          sed -i '/<application/i\    <uses-permission android:name="android.permission.INTERNET" />' android/app/src/main/AndroidManifest.xml
-
-      - name: Get dependencies
-        run: flutter pub get
-
-      - name: Build APK
-        run: flutter build apk --release
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: quran-app-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/azkar.json
+    - assets/data/ruqyah.json
+    - assets/data/reciters.json
